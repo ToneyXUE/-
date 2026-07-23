@@ -33,7 +33,7 @@
 
 ### 1. 安装 Tampermonkey（篡改猴）
 
-在 Google Chrome 浏览器安装：
+<strong style="color:red;">在 Google Chrome 浏览器安装（仅支持Chrom浏览器)：</strong>
 
 > Tampermonkey（篡改猴）
 
