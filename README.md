@@ -87,6 +87,8 @@
 
 ```
 启动项目
+npm install
+npm run dev
     ↓
 填写千问 API
     ↓
