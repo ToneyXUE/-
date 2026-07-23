@@ -1,0 +1,22 @@
+{
+  "name": "fan-wan-bao",
+  "version": "1.0.0",
+  "description": "Douyin anti-cyberbullying AI response assistant leveraging Alibaba Qwen API.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  },
+  "keywords": [
+    "ai",
+    "anti-bullying",
+    "qwen",
+    "douyin"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>反网暴 - 抖音网暴AI文明反制系统</title>
+  <meta name="description" content="依托阿里千问大模型，针对抖音网暴、恶意评论及私信提供智能、文明、有理、零脏话的合规反制话术，助力绿色网络环境。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="logo-section">
+        <div class="logo-icon">反</div>
+        <div class="logo-text">
+          <h1 id="app-title-h1">反网暴</h1>
+          <span id="app-subtitle-span">AI Civil Counter-Cyberbullying</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="api-badge" id="btn-open-settings-badge" title="配置千问大模型 API Key">
+          <span class="badge-dot" id="api-status-dot"></span>
+          <span id="api-status-text">未连接 API</span>
+        </button>
+        <button class="btn-icon" id="btn-open-settings" title="系统设置">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+      <!-- Left Panel: Input & Presets -->
+      <section class="glass-panel" id="panel-input">
+        <div class="panel-header">
+          <h2 class="panel-title" id="title-input-panel">
+            <i data-lucide="shield-alert"></i> 录入网暴言论
+          </h2>
+        </div>
+        <div class="panel-body">
+          <div class="textarea-wrapper">
+            <textarea id="input-abuse" placeholder="在此粘贴在抖音中遇到的恶意评论、私信或辱骂性言论..." maxlength="300"></textarea>
+            <div class="text-counter" id="input-char-counter">0/300</div>
+          </div>
+          
+          <button class="main-action-btn" id="btn-analyze" type="button">
+            <i data-lucide="sparkles"></i> 启动 AI 智能反制分析
+          </button>
+
+          <div class="preset-header" id="label-presets">示例网暴言论 (点击快速测试)</div>
+          <div class="preset-container" id="container-presets">
+            <button class="preset-tag" id="preset-1" title="点击加载">“长这么丑还出来直播，真是辣眼睛，赶紧下播吧。”</button>
+            <button class="preset-tag" id="preset-2" title="点击加载">“笑死了，这技术也配做教学？误人子弟的骗子。”</button>
+            <button class="preset-tag" id="preset-3" title="点击加载">“你家主子做这烂事，你这洗地狗还在那叫呢？”</button>
+            <button class="preset-tag" id="preset-4" title="点击加载">“多管闲事，有这闲工夫不如去给你全家哭丧。”</button>
+          </div>
+          
+          <div style="margin-top: 10px; border-top: 1px solid var(--glass-border); padding-top: 18px;">
+            <div class="preset-header" id="label-assistant-title">浏览器挂机对线助手</div>
+            <button class="action-btn-small primary-btn" id="btn-show-assistant-guide" type="button" style="width: 100%; justify-content: center; margin-top: 10px; padding: 12px; border-radius: var(--border-radius-sm);">
+              <i data-lucide="puzzle"></i> 开启抖音聊天自动抓取与回复
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Center Panel: AI Generator & Counter-responses -->
+      <section class="glass-panel" id="panel-output">
+        <div class="panel-header">
+          <h2 class="panel-title" id="title-output-panel">
+            <i data-lucide="cpu"></i> 文明反击生成
+          </h2>
+          <span class="api-badge" id="badge-mode-indicator">Mock 预览模式</span>
+        </div>
+        <div class="panel-body">
+          <!-- Toxicity Analysis Indicator -->
+          <div class="analysis-card" id="card-analysis">
+            <div class="analysis-status-ring">
+              <svg class="ring-svg">
+                <circle class="ring-bg" cx="30" cy="30" r="27"></circle>
+                <circle class="ring-value" id="ring-violence-percent" cx="30" cy="30" r="27"></circle>
+              </svg>
+              <div class="ring-text" id="text-violence-percent">0%</div>
+            </div>
+            <div class="analysis-details">
+              <div class="analysis-title" id="label-toxicity-level">网暴言论恶意度分析</div>
+              <div class="analysis-verdict" id="text-analysis-verdict">等待录入言论...</div>
+            </div>
+          </div>
+
+          <!-- Tone selectors -->
+          <div class="tone-tabs" id="group-tone-tabs">
+            <button class="tone-tab active" id="tab-logic" data-tone="logic">
+              <i data-lucide="brain"></i>
+              <span>降维打击</span>
+            </button>
+            <button class="tone-tab" id="tab-humor" data-tone="humor">
+              <i data-lucide="smile"></i>
+              <span>幽默讽刺</span>
+            </button>
+            <button class="tone-tab" id="tab-empathy" data-tone="empathy">
+              <i data-lucide="heart-handshake"></i>
+              <span>魔法反弹</span>
+            </button>
+            <button class="tone-tab" id="tab-official" data-tone="official">
+              <i data-lucide="gavel"></i>
+              <span>官方警告</span>
+            </button>
+          </div>
+
+          <!-- Response output area -->
+          <div class="response-card" id="card-response-body">
+            <div class="scanner-effect" id="scanner-line"></div>
+            
+            <div class="response-text-container" id="text-response-output">
+              在左侧粘贴言论并点击“启动 AI 智能反制分析”，我们将为您生成高质量、合规的文明回怼话术。
+            </div>
+
+            <!-- Loader inside card -->
+            <div class="analysis-loading-box" id="loading-box" style="display: none;">
+              <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span id="loading-status-text">AI 正在深度拆解言论恶意结构...</span>
+            </div>
+
+            <div class="response-actions" id="response-action-buttons">
+              <button class="action-btn-small" id="btn-copy-response" title="一键复制代码">
+                <i data-lucide="copy"></i> 复制话术
+              </button>
+              <button class="action-btn-small primary-btn" id="btn-export-report" title="生成抖音举报话术模版">
+                <i data-lucide="file-warning"></i> 一键生成举报模版
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Douyin Comment Simulator -->
+      <section class="glass-panel" id="panel-simulator">
+        <div class="panel-header">
+          <h2 class="panel-title" id="title-simulator-panel">
+            <i data-lucide="smartphone"></i> 抖音评论对线预览
+          </h2>
+        </div>
+        <div class="panel-body" style="align-items: center; justify-content: center; overflow-y: hidden;">
+          <div class="phone-shell">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-header">
+                <i data-lucide="chevron-left" style="font-size: 18px; cursor: pointer;"></i>
+                <span id="sim-comment-count">评论 (2)</span>
+                <i data-lucide="x" style="font-size: 18px; cursor: pointer;"></i>
+              </div>
+              
+              <div class="comments-container" id="sim-comments-list">
+                <!-- Abusive Comment -->
+                <div class="comment-item" id="sim-abuse-item">
+                  <div class="comment-avatar attacker"></div>
+                  <div class="comment-content-box">
+                    <div class="comment-username">
+                      <span id="sim-attacker-name">抖音喷子_743</span>
+                      <span class="comment-badge-attacker">引战言论</span>
+                    </div>
+                    <div class="comment-text" id="sim-abuse-text">
+                      长这么丑还出来直播，真是辣眼睛，赶紧下播吧。
+                    </div>
+                    <div class="comment-footer-info">
+                      <span>刚刚</span>
+                      <span>回复</span>
+                    </div>
+                  </div>
+                  <div class="comment-like-col">
+                    <i data-lucide="heart" style="width: 14px; height: 14px;"></i>
+                    <span>1</span>
+                  </div>
+                </div>
+
+                <!-- AI Response Reply -->
+                <div class="comment-item" id="sim-reply-item">
+                  <div style="width: 24px; height: 24px;" class="comment-avatar defender"></div>
+                  <div class="comment-content-box">
+                    <div class="comment-username">
+                      <span id="sim-defender-name">博主 (作者)</span>
+                      <span class="comment-badge-defender">已反制</span>
+                    </div>
+                    <div class="comment-text" id="sim-reply-text">
+                      我的长相属于大自然的多样性，而你的发言正好证明了互联网的包容性。
+                    </div>
+                    <div class="comment-footer-info">
+                      <span>刚刚</span>
+                      <span>回复</span>
+                    </div>
+                  </div>
+                  <div class="comment-like-col">
+                    <i data-lucide="heart" style="width: 14px; height: 14px; color: var(--color-secondary); fill: var(--color-secondary);"></i>
+                    <span style="color: var(--color-secondary);">99+</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Input Mimic -->
+              <div class="comment-input-mimic">
+                <div class="comment-input-box" id="sim-input-placeholder">留下你的文明反击评论...</div>
+                <div class="comment-input-icons">
+                  <i data-lucide="at-sign"></i>
+                  <i data-lucide="smile"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="modal-settings">
+      <div class="settings-modal">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modal-title-h3">
+            <i data-lucide="settings-2"></i> 通义千问 API 配置
+          </h3>
+          <button class="btn-icon" id="btn-close-settings" style="border: none; background: transparent;">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <!-- API Key Input -->
+          <div class="form-group">
+            <label for="input-api-key">DashScope API Key</label>
+            <input type="password" id="input-api-key" placeholder="sk-..." autocomplete="off">
+            <div class="form-help">
+              请在此输入您的阿里云 DashScope (通义千问) API 密钥。此密钥仅保存在您的浏览器本地，不上传至任何第三方服务器。
+              <a href="https://dashscope.console.aliyun.com/" target="_blank" rel="noopener">获取 DashScope API Key ↗</a>
+            </div>
+          </div>
+
+          <!-- API Endpoint Input -->
+          <div class="form-group">
+            <label for="input-api-endpoint">API 自定义端点 (API Endpoint)</label>
+            <input type="text" id="input-api-endpoint" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1" autocomplete="off">
+            <div class="form-help">
+              如果您的百炼工作空间启用了专属域名，请填写对应的“OpenAI 兼容地址”。例如：
+              <code>https://ws-kd5yf8xp58uw9n8i.cn-beijing.maas.aliyuncs.com/compatible-mode/v1</code>
+            </div>
+          </div>
+
+          <!-- Model Choice -->
+          <div class="form-group">
+            <label for="select-model">推荐模型</label>
+            <select id="select-model">
+              <option value="qwen-plus">qwen-plus (性价比最高，推荐)</option>
+              <option value="qwen-max">qwen-max (逻辑最强，反应稍慢)</option>
+              <option value="qwen-turbo">qwen-turbo (极速响应，适合轻度反制)</option>
+            </select>
+            <div class="form-help">
+              不同模型在生成回复的速度与深度上存在细微差别。
+            </div>
+          </div>
+
+          <!-- Custom Prompt Customization -->
+          <div class="form-group">
+            <label for="input-custom-prompt">全局文明反制系统指令 (System Prompt)</label>
+            <textarea id="input-custom-prompt" style="min-height: 100px; font-size: 12px; line-height: 1.5;" placeholder="自定义系统级指令..."></textarea>
+            <div class="form-help">
+              核心指导原则：零脏话、合规不引战、有逻辑深度、让网络喷子无力反击。
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="btn-reset-settings">恢复默认</button>
+          <button class="btn-primary" id="btn-save-settings">保存配置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assistant Guide Modal -->
+    <div class="modal-overlay" id="modal-assistant">
+      <div class="settings-modal" style="max-width: 600px;">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modal-assistant-title-h3">
+            <i data-lucide="puzzle"></i> 浏览器自动对线助手配置指引
+          </h3>
+          <button class="btn-icon" id="btn-close-assistant" style="border: none; background: transparent;">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body" style="gap: 16px;">
+          <div class="form-help" style="font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.8);">
+            该助手可以在您访问 <b>抖音网页版私信/评论区</b> 或 <b>抖音创作者服务平台</b> 时，在页面右侧显示 AI 反击面板，实时自动/半自动对线！
+          </div>
+          
+          <div class="form-group">
+            <label style="color: var(--color-secondary); font-weight: 600;">第一步：安装 Tampermonkey (油猴插件)</label>
+            <div class="form-help" style="margin-top: 4px;">
+              如果您还没有安装，请先在浏览器扩展商店中安装 Tampermonkey。
+              <br>
+              <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener" style="color: var(--color-secondary); text-decoration: underline;">前往 Tampermonkey 官网安装 ↗</a>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label style="color: var(--color-secondary); font-weight: 600;">第二步：新建并导入助手脚本</label>
+            <div class="form-help" style="margin-top: 4px;">
+              点击下方按钮复制脚本代码。然后在浏览器中打开 Tampermonkey，点击“新建脚本”，清空编辑器默认内容并粘贴，按 Ctrl+S 保存。
+            </div>
+            <button class="main-action-btn" id="btn-copy-userscript" type="button" style="margin-top: 10px; padding: 10px; font-size: 13px; width: 100%;">
+              <i data-lucide="copy"></i> 复制助手脚本代码 (包含当前 API 配置)
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label style="color: var(--color-secondary); font-weight: 600;">第三步：开始挂机反制</label>
+            <div class="form-help" style="margin-top: 4px;">
+              打开或刷新 <a href="https://www.douyin.com/chat" target="_blank" rel="noopener" style="color: var(--color-secondary); text-decoration: underline;">抖音网页版聊天 ↗</a>，页面右下角将出现 <b>“反击”</b> 悬浮按钮，展开面板即可启用！
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="btn-close-assistant-footer" type="button">关闭指引</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast-notification">
+      <i data-lucide="info" id="toast-icon"></i>
+      <span id="toast-message">配置已保存</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>反网暴 © 2026 | 基于通义千问大模型文明反击引擎 | 倡导清朗网络，拒绝言论暴力</p>
+    </footer>
+  </div>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Application Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>
