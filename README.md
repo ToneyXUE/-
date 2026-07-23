@@ -44,6 +44,8 @@
 3. 删除默认代码
 4. 粘贴刚刚复制的脚本助手代码
 5. 保存脚本
+6. <img width="2455" height="859" alt="image" src="https://github.com/user-attachments/assets/fe9d5110-061f-4cab-ba34-1f8e5e3b1ad8" />
+
 
 
 ---
